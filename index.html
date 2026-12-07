@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MainCrafts Technology builds modern digital experiences, websites and creative solutions.">
+  <title>MainCrafts Technology | Build What's Next</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --navy: #10152f;
+      --navy-light: #171f43;
+      --blue: #4776ff;
+      --cyan: #35c9e8;
+      --violet: #895cff;
+      --ink: #202642;
+      --muted: #69718d;
+      --pale: #f5f7ff;
+      --white: #ffffff;
+      --border: #e8ebf5;
+      --shadow: 0 18px 55px rgba(30, 48, 105, .10);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 90%); margin: auto; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(232,235,245,.85);
+    }
+    .navbar {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -.7px;
+      color: var(--navy);
+    }
+    .brand-mark {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      color: white;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--blue), var(--violet));
+      box-shadow: 0 7px 18px rgba(71,118,255,.28);
+    }
+    .brand span small {
+      display: block;
+      margin-top: -5px;
+      color: #8990a8;
+      font: 700 .58rem "DM Sans", sans-serif;
+      letter-spacing: 2.5px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 35px; list-style: none; }
+    .nav-links a {
+      color: #59617d;
+      font-size: .94rem;
+      font-weight: 600;
+      transition: color .25s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus { color: var(--blue); }
+    .nav-cta {
+      padding: 11px 20px;
+      border-radius: 10px;
+      color: white !important;
+      background: var(--navy);
+      transition: transform .25s, background .25s, box-shadow .25s;
+    }
+    .nav-cta:hover { background: var(--blue); transform: translateY(-2px); box-shadow: 0 9px 20px rgba(71,118,255,.22); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: white;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(53,201,232,.24), transparent 25%),
+        radial-gradient(circle at 12% 88%, rgba(137,92,255,.28), transparent 30%),
+        linear-gradient(120deg, #10152f 0%, #182653 55%, #263c79 100%);
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::before { width: 480px; height: 480px; right: -140px; top: -210px; }
+    .hero::after { width: 330px; height: 330px; right: -65px; top: -135px; }
+    .hero-content {
+      min-height: 590px;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: 50px;
+      padding-top: 55px;
+      padding-bottom: 65px;
+      position: relative;
+      z-index: 1;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 13px;
+      margin-bottom: 23px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 30px;
+      color: #dce7ff;
+      background: rgba(255,255,255,.08);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+    }
+    .eyebrow i { color: #69ddf2; }
+    h1, h2, h3 { font-family: "Plus Jakarta Sans", sans-serif; }
+    .hero h1 {
+      max-width: 650px;
+      font-size: clamp(2.65rem, 5.2vw, 4.65rem);
+      line-height: 1.12;
+      letter-spacing: -2.8px;
+      font-weight: 800;
+    }
+    .gradient-text {
+      color: transparent;
+      background: linear-gradient(90deg, #67dff3, #a58aff);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .hero-copy {
+      max-width: 535px;
+      margin: 23px 0 31px;
+      color: #c4cce4;
+      font-size: 1.05rem;
+      line-height: 1.85;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 17px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 23px;
+      border: 0;
+      border-radius: 11px;
+      font: 700 .95rem "DM Sans", sans-serif;
+      transition: transform .25s, box-shadow .25s, background .25s;
+      cursor: pointer;
+    }
+    .btn-primary {
+      color: #111936;
+      background: linear-gradient(100deg, #70e0f1, #a9a0ff);
+      box-shadow: 0 10px 28px rgba(76,177,226,.2);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(76,177,226,.3); }
+    .btn-ghost { color: white; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.06); }
+    .btn-ghost:hover { background: rgba(255,255,255,.14); transform: translateY(-3px); }
+
+    /* Decorative dashboard illustration */
+    .hero-visual { position: relative; min-height: 370px; display: grid; place-items: center; }
+    .visual-glow {
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(53,201,232,.35), rgba(137,92,255,.35));
+      filter: blur(55px);
+    }
+    .dashboard {
+      position: relative;
+      width: min(100%, 430px);
+      padding: 19px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 20px;
+      background: rgba(255,255,255,.10);
+      box-shadow: 0 28px 80px rgba(0,0,0,.28);
+      backdrop-filter: blur(18px);
+      transform: rotate(2deg);
+    }
+    .dash-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 19px; }
+    .dash-dots { display: flex; gap: 6px; }
+    .dash-dots span { width: 7px; height: 7px; border-radius: 50%; background: #a9b4d4; }
+    .dash-label { color: #d7def4; font-size: .73rem; font-weight: 700; }
+    .dash-card {
+      padding: 17px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 14px;
+      background: rgba(13,21,52,.42);
+    }
+    .dash-card + .dash-card { margin-top: 12px; }
+    .dash-caption { color: #aeb9d8; font-size: .72rem; }
+    .dash-number { margin-top: 5px; color: white; font: 800 1.7rem "Plus Jakarta Sans", sans-serif; }
+    .dash-chart { height: 92px; display: flex; align-items: end; gap: 9px; margin-top: 15px; }
+    .dash-chart span {
+      flex: 1; min-width: 8px; border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(180deg, #70e0f1, #7775ff);
+      opacity: .9;
+    }
+    .dash-chart span:nth-child(1) { height: 35%; }
+    .dash-chart span:nth-child(2) { height: 54%; }
+    .dash-chart span:nth-child(3) { height: 43%; }
+    .dash-chart span:nth-child(4) { height: 72%; }
+    .dash-chart span:nth-child(5) { height: 61%; }
+    .dash-chart span:nth-child(6) { height: 88%; }
+    .dash-chart span:nth-child(7) { height: 76%; }
+    .float-chip {
+      position: absolute;
+      right: -13px;
+      bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 16px;
+      color: var(--ink);
+      border-radius: 13px;
+      background: white;
+      box-shadow: var(--shadow);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    .float-chip i { color: #27b99a; font-size: 1.1rem; }
+
+    /* Shared section styles */
+    section { scroll-margin-top: 85px; }
+    .section-heading { max-width: 650px; margin: 0 auto 45px; text-align: center; }
+    .section-kicker {
+      color: var(--blue);
+      font-size: .77rem;
+      font-weight: 800;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+    }
+    .section-heading h2 {
+      margin: 10px 0 13px;
+      color: var(--navy);
+      font-size: clamp(1.9rem, 3.5vw, 2.65rem);
+      line-height: 1.2;
+      letter-spacing: -1.2px;
+    }
+    .section-heading p { color: var(--muted); }
+
+    /* Features */
+    .features { padding: 100px 0 105px; background: var(--white); }
+    .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .feature-card {
+      padding: 27px 23px 29px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: white;
+      box-shadow: 0 8px 28px rgba(31,47,94,.035);
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+    }
+    .feature-card:hover { transform: translateY(-8px); border-color: #cbd6ff; box-shadow: var(--shadow); }
+    .icon-box {
+      width: 52px; height: 52px;
+      display: grid; place-items: center;
+      margin-bottom: 22px;
+      border-radius: 15px;
+      color: var(--blue);
+      background: #edf1ff;
+      font-size: 1.25rem;
+    }
+    .feature-card:nth-child(2) .icon-box { color: #8b5cf6; background: #f2edff; }
+    .feature-card:nth-child(3) .icon-box { color: #0b9fba; background: #e8faff; }
+    .feature-card:nth-child(4) .icon-box { color: #159b78; background: #e7faf3; }
+    .feature-card h3 { margin-bottom: 10px; color: var(--navy); font-size: 1.05rem; }
+    .feature-card p { color: var(--muted); font-size: .9rem; line-height: 1.75; }
+
+    /* About */
+    .about { padding: 90px 0; background: var(--pale); }
+    .about-content { display: grid; grid-template-columns: .9fr 1.1fr; gap: 75px; align-items: center; }
+    .about-art {
+      min-height: 310px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #dce8ff, #eee5ff);
+    }
+    .about-art::before, .about-art::after {
+      content: ""; position: absolute; border-radius: 50%;
+      border: 1px solid rgba(71,118,255,.22);
+    }
+    .about-art::before { width: 260px; height: 260px; }
+    .about-art::after { width: 190px; height: 190px; }
+    .about-icon {
+      width: 112px; height: 112px; display: grid; place-items: center;
+      position: relative; z-index: 1;
+      color: white; border-radius: 30px;
+      background: linear-gradient(135deg, var(--blue), var(--violet));
+      box-shadow: 0 20px 40px rgba(71,118,255,.3);
+      font-size: 3rem;
+      transform: rotate(-8deg);
+    }
+    .about-copy .section-kicker { display: inline-block; margin-bottom: 10px; }
+    .about-copy h2 { margin-bottom: 17px; color: var(--navy); font-size: clamp(1.9rem, 3.5vw, 2.55rem); line-height: 1.2; letter-spacing: -1px; }
+    .about-copy p { margin-bottom: 15px; color: var(--muted); }
+    .about-points { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+    .about-points span { color: #424b69; font-size: .9rem; font-weight: 700; }
+    .about-points i { margin-right: 8px; color: #20b58d; }
+
+    /* CTA */
+    .contact { padding: 90px 0; background: white; }
+    .contact-panel {
+      padding: 55px 30px;
+      text-align: center;
+      color: white;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 90% 0%, rgba(104,221,243,.25), transparent 30%),
+        linear-gradient(115deg, #17234c, #344e9b);
+      box-shadow: 0 20px 55px rgba(31,52,112,.18);
+    }
+    .contact-panel h2 { margin-bottom: 12px; font-size: clamp(1.8rem, 3.5vw, 2.5rem); }
+    .contact-panel p { max-width: 570px; margin: 0 auto 25px; color: #d2daf2; }
+    .contact-panel .btn { background: white; color: #263c79; }
+    .contact-panel .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(0,0,0,.18); }
+
+    /* Footer */
+    footer { padding: 27px 0; color: #aeb6d0; background: #0d1229; }
+    .footer-content { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-brand { color: white; font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; }
+    .footer-links { display: flex; gap: 22px; }
+    .footer-links a { font-size: .86rem; transition: color .2s; }
+    .footer-links a:hover { color: #75dff1; }
+    .copyright { font-size: .82rem; }
+
+    /* Tablet and mobile */
+    @media (max-width: 900px) {
+      .hero-content { grid-template-columns: 1fr  .85fr; gap: 25px; min-height: 540px; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-content { gap: 40px; }
+    }
+    @media (max-width: 680px) {
+      .navbar { min-height: 70px; flex-wrap: wrap; padding: 13px 0; }
+      .nav-links { width: 100%; justify-content: center; gap: clamp(16px, 5vw, 28px); order: 2; }
+      .nav-links a { font-size: .85rem; }
+      .nav-cta { display: none; }
+      .hero-content { grid-template-columns: 1fr; padding-top: 75px; text-align: center; }
+      .hero h1 { letter-spacing: -1.7px; }
+      .hero-copy { margin-left: auto; margin-right: auto; font-size: .98rem; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { min-height: 300px; margin-top: 5px; }
+      .dashboard { max-width: 390px; }
+      .float-chip { right: 0; bottom: 0; }
+      .features, .about, .contact { padding: 72px 0; }
+      .section-heading { margin-bottom: 32px; }
+      .about-content { grid-template-columns: 1fr; gap: 32px; }
+      .about-art { min-height: 245px; }
+      .about-copy { text-align: center; }
+      .about-points { text-align: left; }
+      .footer-content { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 430px) {
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature-card { padding: 24px; }
+      .hero-actions .btn { width: 100%; }
+      .about-points { grid-template-columns: 1fr; max-width: 230px; margin-left: auto; margin-right: auto; }
+      .footer-links { gap: 17px; }
+      .copyright { line-height: 1.7; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="MainCrafts home">
+        <span class="brand-mark"><i class="fa-solid fa-cubes"></i></span>
+        <span>MEPCO<small>TECHNOLOGY</small></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a class="nav-cta" href="#contact">Let's Talk <i class="fa-solid fa-arrow-right"></i></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content container">
+        <div class="hero-text">
+          <div class="eyebrow"><i class="fa-solid fa-sparkles"></i> Ideas into digital reality</div>
+          <h1>Build What's Next. <span class="gradient-text">Create Without Limits.</span></h1>
+          <p class="hero-copy">
+            We turn bold ideas into meaningful digital experiences. Discover smart,
+            creative and modern web solutions designed to move your vision forward.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="btn btn-ghost" href="#features">Explore Services</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Abstract digital analytics illustration">
+          <div class="visual-glow"></div>
+          <!-- <div class="dashboard"> 
+            <div class="dash-top">
+              <div class="dash-dots"><span></span><span></span><span></span></div>
+              <span class="dash-label">CREATIVE WORKSPACE</span>
+            </div>
+            <div class="dash-card">
+              <div class="dash-caption">Ideas in progress</div>
+              <div class="dash-number">Think. Design. Build.</div>
+              <div class="dash-chart"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-caption">Our approach</div>
+              <div style="display:flex;justify-content:space-between;gap:10px;margin-top:10px;color:#edf2ff;font-size:.82rem;font-weight:600;">
+                <span><i class="fa-solid fa-lightbulb" style="color:#70e0f1"></i> Creativity</span>
+                <span><i class="fa-solid fa-code" style="color:#a99aff"></i> Technology</span>
+                <span><i class="fa-solid fa-rocket" style="color:#70e0f1"></i> Growth</span>
+              </div>
+            </div>
+          </div>-->
+          <div class="float-chip"><i class="fa-solid fa-circle-check"></i> Made for what's next</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">What we do</span>
+          <h2>Everything You Need to <span class="gradient-text">Grow Digitally</span></h2>
+          <p>From the first spark of an idea to the final digital product, we focus on creating experiences that make a difference.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="icon-box"><i class="fa-solid fa-code"></i></div>
+            <h3>Web Development</h3>
+            <p>Responsive, reliable and user-friendly websites built to bring your ideas to life.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box"><i class="fa-solid fa-pen-ruler"></i></div>
+            <h3>Creative Design</h3>
+            <p>Clean and thoughtful designs that make every interaction simple and memorable.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box"><i class="fa-solid fa-lightbulb"></i></div>
+            <h3>Digital Solutions</h3>
+            <p>Practical technology solutions that help turn everyday challenges into opportunities.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box"><i class="fa-solid fa-chart-line"></i></div>
+            <h3>Growth & Support</h3>
+            <p>Continuous improvements and dependable support as your digital journey grows.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-content container">
+        <div class="about-art" aria-hidden="true">
+          <div class="about-icon"><i class="fa-solid fa-cubes"></i></div>
+        </div>
+        <div class="about-copy">
+          <span class="section-kicker">A little about us</span>
+          <h2>Technology Meets Creativity</h2>
+          <p>
+            At Mepco Technology, we believe great digital experiences begin
+            with great ideas. Our focus is on combining creativity, modern
+            technology and a user-first mindset to craft solutions that matter.
+          </p>
+          <p>
+            Whether you are starting with a fresh idea or improving an existing
+            presence, we aim to make the digital journey clear, engaging and effective.
+          </p>
+          <div class="about-points">
+            <span><i class="fa-solid fa-circle-check"></i> User-focused approach</span>
+            <span><i class="fa-solid fa-circle-check"></i> Modern technology</span>
+            <span><i class="fa-solid fa-circle-check"></i> Creative thinking</span>
+            <span><i class="fa-solid fa-circle-check"></i> Quality-driven work</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <h2>Have an Idea? Let's Build It.</h2>
+          <p>Every great project starts with a conversation. Take the first step and let's create something meaningful together.</p>
+          <a class="btn" href="mailto:hr@mepco.com">Contact Mepco <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content container">
+      <a class="footer-brand" href="#home">Mepco <span style="color:#75dff1;">Technology</span></a>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p class="copyright">&copy; 2026 Mepco Technology. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
